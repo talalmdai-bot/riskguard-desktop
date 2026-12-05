@@ -1,8 +1,8 @@
-version: 1.1.0
+version: 1.1.1
 files:
   - url: RiskGuard-Setup.exe
-    sha512: pEtaz9XfH8RjIo8wQKw03e8lbg7v6om21mgJGt0shSDPyjXK4WvgqqVcfWpGTTQTKpQFQYTlv6QzVlX1yhIWAw==
-    size: 103043745
+    sha512: mrenn+JAcv1JUtPIAaRdcCbN/jJWlouKKJv4MeRKu9CuPLgVFuWY9DYVQihReX4xiotg8bV3aSDkdmM3rMwcTw==
+    size: 103044032
 path: RiskGuard-Setup.exe
-sha512: pEtaz9XfH8RjIo8wQKw03e8lbg7v6om21mgJGt0shSDPyjXK4WvgqqVcfWpGTTQTKpQFQYTlv6QzVlX1yhIWAw==
-releaseDate: '2026-12-03T01:28:26.486Z'
+sha512: mrenn+JAcv1JUtPIAaRdcCbN/jJWlouKKJv4MeRKu9CuPLgVFuWY9DYVQihReX4xiotg8bV3aSDkdmM3rMwcTw==
+releaseDate: '2026-12-05T22:55:22.965Z'

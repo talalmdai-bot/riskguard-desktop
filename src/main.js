@@ -227,9 +227,9 @@ if (!app.requestSingleInstanceLock()) {
     app.setAppUserModelId('il.co.wiseacademy.riskguard');
     app.setAsDefaultProtocolClient(PROTOCOL);
     // v422 — on a Mac copy, paste and quit (Cmd+C/V/Q) live in the menu bar,
-    // so it keeps the standard app and edit menus; Windows stays menu-less.
+    // so it keeps the standard app, edit and window menus (Cmd+W, Cmd+M); Windows stays menu-less.
     Menu.setApplicationMenu(
-      process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]) : null,
+      process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }]) : null,
     );
     session.defaultSession.setPermissionRequestHandler((wc, permission, callback) => {
       callback(isAppUrl(wc.getURL()) && ALLOWED_PERMISSIONS.has(permission));

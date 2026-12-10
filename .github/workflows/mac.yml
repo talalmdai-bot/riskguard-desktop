@@ -1,0 +1,34 @@
+# Builds RiskGuard for Mac on a GitHub Mac machine (Windows can't build a .dmg)
+# and publishes both .dmg files as a release. Not signed by Apple: users allow
+# it once under System Settings > Privacy & Security > Open Anyway.
+name: Mac build
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', '.github/workflows/mac.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm run dist:mac
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release delete "mac-v$VERSION" --yes --cleanup-tag || true
+          gh release create "mac-v$VERSION" dist/RiskGuard-mac-arm64.dmg dist/RiskGuard-mac-x64.dmg \
+            --title "RiskGuard for Mac $VERSION" --notes "RiskGuard for Mac $VERSION" --latest

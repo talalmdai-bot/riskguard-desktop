@@ -1,0 +1,66 @@
+{
+  "name": "riskguard-desktop",
+  "productName": "RiskGuard",
+  "version": "1.1.2",
+  "description": "RiskGuard desktop app",
+  "author": "RiskGuard",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^39.2.4",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "il.co.wiseacademy.riskguard",
+    "productName": "RiskGuard",
+    "artifactName": "RiskGuard-Setup.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "icon.png"
+    ],
+    "protocols": [
+      {
+        "name": "RiskGuard",
+        "schemes": [
+          "riskguard"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RiskGuard"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/talalmdai-bot/riskguard-desktop/raw/main/"
+    },
+    "mac": {
+      "icon": "icon-mac.png",
+      "category": "public.app-category.finance",
+      "target": "dmg",
+      "identity": "-",
+      "artifactName": "RiskGuard-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "RiskGuard"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}
